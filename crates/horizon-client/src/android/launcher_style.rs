@@ -10,33 +10,33 @@ use horizon_client::ui_theme::{Face, Ui};
 pub mod color {
     use horizon_client::ui_theme::color::hex;
     /// Behind everything (`page`).
-    pub const BG: u32 = hex(0x0e0b26, 255);
+    pub const BG: u32 = hex(0x07131f, 255);
     /// The rail and the bottom bar (`side`).
-    pub const LOW: u32 = hex(0x0a0820, 238);
+    pub const LOW: u32 = hex(0x050d17, 238);
     /// Plates over the sky (`card` at 84%).
-    pub const CARD: u32 = hex(0x15112e, 214);
+    pub const CARD: u32 = hex(0x0f2233, 214);
     /// A plate's 1px inner stroke (`stroke` at 12%).
-    pub const RIM: u32 = hex(0xb9acff, 31);
+    pub const RIM: u32 = hex(0x8fe6ff, 31);
     /// Buttons, fields and raised plates (`card_hi` at 90%).
-    pub const RAISED: u32 = hex(0x231c4a, 230);
+    pub const RAISED: u32 = hex(0x17324a, 230);
     /// Pressed plates, a switch's track when off.
-    pub const HOVER: u32 = hex(0x2e2760, 240);
+    pub const HOVER: u32 = hex(0x20425f, 240);
     /// Rules between rows.
-    pub const BORDER: u32 = hex(0x2a2452, 255);
+    pub const BORDER: u32 = hex(0x1d3a54, 255);
     /// Outlines and an off switch's thumb.
-    pub const OUTLINE: u32 = hex(0x8a84ad, 255);
+    pub const OUTLINE: u32 = hex(0x6f93ad, 255);
     /// Text (`ink`).
     pub const TEXT: u32 = hex(0xf4f2ff, 255);
     /// Details and captions (`muted`).
-    pub const MUTED: u32 = hex(0xa59fc6, 255);
+    pub const MUTED: u32 = hex(0x9fc0d6, 255);
     /// The accent as text, switches and focus (`accent_hi`).
-    pub const ACCENT: u32 = hex(0xa08cff, 255);
-    pub const ON_ACCENT: u32 = hex(0x170c4a, 255);
+    pub const ACCENT: u32 = hex(0x5ee0ff, 255);
+    pub const ON_ACCENT: u32 = hex(0x032233, 255);
     /// The avatar and the logo's tile.
-    pub const ACCENT_CONTAINER: u32 = hex(0x3a2d8c, 255);
+    pub const ACCENT_CONTAINER: u32 = hex(0x145a86, 255);
     pub const ON_ACCENT_CONTAINER: u32 = hex(0xffffff, 255);
     /// The selected navigation item's plate.
-    pub const SELECTED: u32 = hex(0x2b2360, 245);
+    pub const SELECTED: u32 = hex(0x123e5e, 245);
     pub const GOOD: u32 = hex(0x1f5134, 255);
     pub const ON_GOOD: u32 = hex(0xa6f2bd, 255);
     pub const WARN: u32 = hex(0x5b4300, 255);
@@ -44,7 +44,7 @@ pub mod color {
     pub const BAD: u32 = hex(0x8c1d18, 255);
     pub const ON_BAD: u32 = hex(0xffdad6, 255);
     /// The one main action (Launch, Install...): `accent` with `on_accent` ink.
-    pub const ACTION: u32 = hex(0x7656fa, 255);
+    pub const ACTION: u32 = hex(0x2f6bf0, 255);
     pub const ON_ACTION: u32 = hex(0xffffff, 255);
 }
 

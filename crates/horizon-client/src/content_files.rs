@@ -153,8 +153,8 @@ pub fn native_status(
     }
     NativeStatus::NeedsBuild
 }
-pub const MAX_INPUT: u64 = 256 << 20;
-const MAX_EXPANDED: u64 = 512 << 20;
+pub const MAX_INPUT: u64 = 1 << 40;
+const MAX_EXPANDED: u64 = 1 << 40;
 pub fn plain_name(name: &str) -> bool {
     !name.is_empty()
         && name.len() <= 180
@@ -180,8 +180,8 @@ pub fn validate(
         );
     }
     let file = std::fs::File::open(path)?;
-    if kind == Kind::Mods && file.metadata()?.len() > 256 << 20 {
-        return Err("Horizon mod exceeds 256 MiB".into());
+    if kind == Kind::Mods && file.metadata()?.len() > 1 << 40 {
+        return Err("Mod is too large".into());
     }
     if kind == Kind::NativeMods {
         // Rust and TOML sources for one mod id, checked as the registry checks them.
@@ -228,7 +228,7 @@ pub fn validate(
             .checked_add(entry.size())
             .ok_or("Archive size overflow")?;
         if total > MAX_EXPANDED || kind == Kind::Mods && total > 64 << 20 {
-            return Err("Expanded archive exceeds 512 MiB".into());
+            return Err("Expanded archive is too large".into());
         }
         pack |= raw == "pack.mcmeta";
         native_shader |= raw == "horizon-shaders.toml";

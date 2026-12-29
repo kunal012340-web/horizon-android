@@ -19,8 +19,8 @@ use std::{
 
 /// Content files per mod, bytes per file and bytes per mod.
 pub const MAX_FILES: usize = 65_536;
-pub const MAX_FILE: u64 = 16 << 20;
-pub const MAX_TOTAL: u64 = 512 << 20;
+pub const MAX_FILE: u64 = 1 << 40;
+pub const MAX_TOTAL: u64 = 1 << 40;
 
 /// Checks a content path: `assets/` or `data/`, then `/`-separated parts of
 /// `[a-z0-9_.-]`, none of them `.` or `..` (vanilla's resource-location
