@@ -180,8 +180,8 @@ pub fn validate(
         );
     }
     let file = std::fs::File::open(path)?;
-    if kind == Kind::Mods && file.metadata()?.len() > 32 << 20 {
-        return Err("Horizon mod exceeds 32 MiB".into());
+    if kind == Kind::Mods && file.metadata()?.len() > 256 << 20 {
+        return Err("Horizon mod exceeds 256 MiB".into());
     }
     if kind == Kind::NativeMods {
         // Rust and TOML sources for one mod id, checked as the registry checks them.

@@ -834,8 +834,8 @@ impl Catalog {
             // A native bundle carries horizon-native.json; anything else must be a .hmod.
             let native = zip::ZipArchive::new(std::io::Cursor::new(&bytes))
                 .is_ok_and(|zip| zip.index_for_name(horizon_mods::index::native::MANIFEST).is_some());
-            if !native && bytes.len() > 32 * 1024 * 1024 {
-                return Err("Horizon mod exceeds 32 MiB".into());
+            if !native && bytes.len() > 256 * 1024 * 1024 {
+                return Err("Horizon mod exceeds 256 MiB".into());
             }
             let folder = if native { Folder::NativeMods } else { Folder::Mods };
             let dir = game.join(folder.folder());
