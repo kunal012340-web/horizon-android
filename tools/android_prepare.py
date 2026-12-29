@@ -63,7 +63,10 @@ def download_game(version, directory):
     # and client/server jar hashes are checked against the engine pins below.
     versions = directory / 'versions' / version
     manifest_path = versions / f'{version}.json'
-    lab.download(entry['url'], manifest_path, entry['sha1'])
+    # Libraries must come from the same version file horizon-prepare checks against,
+    # so fetch the pinned one even if Mojang has republished it since.
+    pin = pins['manifest_sha1']
+    lab.download(f'https://piston-meta.mojang.com/v1/packages/{pin}/{version}.json', manifest_path, pin)
     manifest = json.loads(manifest_path.read_text())
     files = []
     for side in ['client', 'server']:
