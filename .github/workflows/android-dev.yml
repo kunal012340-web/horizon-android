@@ -100,6 +100,12 @@ jobs:
         run: |
           python3 tools/check_public_tree.py
           python3 -m unittest discover -s tests -p 'test_android_release_audit.py'
+      - name: Fetch the pinned Mojang version file
+        run: |
+          pin=$(python3 -c "import json;print(json.load(open('research-lock.json'))['minecraft']['manifest_sha1'])")
+          mkdir -p .local/minecraft/26.3
+          curl -fsSL "https://piston-meta.mojang.com/v1/packages/$pin/26.3.json" -o .local/minecraft/26.3/manifest.json
+          echo "$pin  .local/minecraft/26.3/manifest.json" | sha1sum -c
       - name: Prepare private engine inputs from official downloads
         run: python3 tools/android_prepare.py --java-home "$JAVA_HOME"
       - name: Compile in the chosen native mods (.hnmod)
