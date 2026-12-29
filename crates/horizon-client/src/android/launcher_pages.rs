@@ -733,7 +733,7 @@ impl Launcher {
                         "{} / {} control files verified",
                         progress.done, progress.total
                     ),
-                    _ => "Please keep Horizon open. Downloaded files are kept for retry.".into(),
+                    _ => "Please keep CubeX open. Downloaded files are kept for retry.".into(),
                 };
                 let detail = ui.fit_text(Face::Regular, 14.0, &detail, hw - 48.0);
                 ui.text(
@@ -1441,7 +1441,7 @@ impl Launcher {
                             }
                             Phase::Working(text) => text.clone(),
                             Phase::Ready => {
-                                "Ready: install it (it installs as Horizon Android dev)".into()
+                                "Ready: install it (it installs as CubeX dev)".into()
                             }
                             Phase::Failed(error) => error.clone(),
                         };
@@ -1763,7 +1763,7 @@ impl Launcher {
                     Action::WorldFiles,
                 ),
                 (
-                    "Import from another Horizon app",
+                    "Import from another Horizon or CubeX app",
                     "Worlds, settings and add-ons".into(),
                     Action::ImportOtherApp,
                 ),
@@ -2322,13 +2322,13 @@ impl Launcher {
             Some(Action::GameFiles) => {
                 self.catalog.status = if crate::platform::open_documents(crate::document_store::ROOT) {
                     "Game files opened. Worlds, mods, packs, shaders and reports are available here."
-                } else { "Open system Files > Horizon Android." }.into();
+                } else { "Open system Files > CubeX." }.into();
             }
             Some(Action::WorldFiles) => {
                 let id = crate::document_store::folder_id(self.catalog.config.profile, "worlds");
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Copy a complete world folder to back up or import. Finish copying before Play; never replace an existing world silently."
-                } else { "Open system Files > Horizon Android > Worlds. Copy complete world folders while the game is closed." }.into();
+                } else { "Open system Files > CubeX > Worlds. Copy complete world folders while the game is closed." }.into();
             }
             Some(Action::WorkerLimit) => self.open_chooser(chooser::Kind::WorkerLimit),
             Some(Action::ChooseWorkerLimit(limit)) => {
@@ -2382,7 +2382,7 @@ impl Launcher {
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Opened in Files. Return here after copying files.".into()
                 } else {
-                    "Open the system Files app and choose Horizon Android.".into()
+                    "Open the system Files app and choose CubeX.".into()
                 };
             }
             Some(Action::Import(kind)) => {
@@ -2514,7 +2514,7 @@ impl Launcher {
                     crate::native_build::APK_FILE
                 );
                 self.catalog.status = if crate::platform::install_package(&id) {
-                    "Android's installer opened. Allow Horizon to install apps if it asks.".into()
+                    "Android's installer opened. Allow CubeX to install apps if it asks.".into()
                 } else {
                     "Could not open the installer: install the APK from Files > APK builds".into()
                 };

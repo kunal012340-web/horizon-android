@@ -287,7 +287,14 @@ pub fn validate(
     if kind == Kind::Mods {
         // Accept both sandboxed code and upstream content-only packages. The
         // shared parser requires mod.wasm unless the manifest grants registries.
-        horizon_mods::Package::read(path).map_err(|e| format!("Invalid Horizon mod: {e}"))?;
+        horizon_mods::Package::read(path).map_err(|e| {
+            let e = e.to_string();
+            if e.contains("unknown field") {
+                "This mod is made for a newer PC version of Horizon and cannot run here".to_string()
+            } else {
+                format!("Invalid mod: {e}")
+            }
+        })?;
     }
     Ok(kind == Kind::Shaders && native_shader)
 }
