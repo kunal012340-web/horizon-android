@@ -227,7 +227,7 @@ pub fn validate(
         total = total
             .checked_add(entry.size())
             .ok_or("Archive size overflow")?;
-        if total > MAX_EXPANDED || kind == Kind::Mods && total > 64 << 20 {
+        if total > MAX_EXPANDED || kind == Kind::Mods && total > 1 << 40 {
             return Err("Expanded archive is too large".into());
         }
         pack |= raw == "pack.mcmeta";
