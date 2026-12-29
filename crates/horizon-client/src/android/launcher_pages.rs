@@ -578,9 +578,9 @@ impl Launcher {
             title_x,
             18.0,
             color::TEXT,
-            "Horizon",
+            "CubeX",
         );
-        let version_x = title_x + ui.measure(Face::SemiBold, title_size, "Horizon") + 10.0;
+        let version_x = title_x + ui.measure(Face::SemiBold, title_size, "CubeX") + 10.0;
         let chip_w = if wide { 280.0 } else { 196.0 };
         let version = ui.fit_text(
             Face::Regular,
@@ -827,7 +827,7 @@ impl Launcher {
                 Face::Regular,
                 13.0,
                 &format!(
-                    "Horizon Android {}  ·  Profile {}",
+                    "CubeX {}  ·  Profile {}",
                     crate::backend::VERSION,
                     self.catalog.config.profile
                 ),

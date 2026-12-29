@@ -290,7 +290,7 @@ pub fn logo(ui: &mut Ui, x: f32, y: f32, s: f32) {
         x + (s - w) / 2.0,
         y + (s - size * 1.45) / 2.0,
         color::ON_ACCENT_CONTAINER,
-        "H",
+        "X",
     );
 }
 
